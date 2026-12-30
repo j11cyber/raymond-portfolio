@@ -9,6 +9,7 @@
 <meta property="og:description" content="Mobile UI, ad creative and localization. Available for contract work.">
 <meta property="og:image" content="images/project-3.png">
 <meta name="theme-color" content="#0F3A3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3A3A'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%237FE0CC'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,22 +17,33 @@
 :root{
   --ink:#10201F; --muted:#4A5B5A; --teal:#0F3A3A; --teal-2:#15504E; --green:#127A68;
   --mint:#7FE0CC; --mint-soft:#E3F7F2; --yellow:#FFC93C; --red:#C8361E; --paper:#FBFAF6; --line:#D6E2DF;
+  --nav-h:64px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1180px;margin:auto;padding:0 28px}
+.wrap{max-width:1280px;margin:auto;padding:0 28px}
 img{width:100%;height:auto;display:block}
+[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
 
 /* Nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(15,58,58,.92);backdrop-filter:blur(10px);color:#fff}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav{position:sticky;top:0;z-index:20;background:rgba(15,58,58,.94);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);position:relative}
 .logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
 .logo span{color:var(--mint)}
-nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;font-size:16px;font-weight:500}
-nav ul a{text-decoration:none;opacity:.85}
-nav ul a:hover{opacity:1;color:var(--mint)}
+.nav-links{list-style:none;display:flex;gap:28px;margin:0;padding:0;font-size:16px;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.85}
+.nav-links a:hover{opacity:1;color:var(--mint)}
+.menu-btn{display:none;align-items:center;gap:10px;min-width:44px;min-height:44px;padding:0 14px;margin-right:-14px;background:none;border:0;border-radius:10px;color:#fff;font:600 16px/1 inherit;cursor:pointer}
+.menu-btn .bars,.menu-btn .bars::before,.menu-btn .bars::after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,background .2s}
+.menu-btn .bars{position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;left:0}
+.menu-btn .bars::before{top:-6px}.menu-btn .bars::after{top:6px}
+.menu-btn[aria-expanded="true"] .bars{background:transparent}
+.menu-btn[aria-expanded="true"] .bars::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars::after{transform:translateY(-6px) rotate(-45deg)}
 
 /* Hero */
 .hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
@@ -47,7 +59,7 @@ h1{font-size:clamp(48px,8vw,96px);line-height:1;letter-spacing:-.035em;font-weig
 .role b{color:var(--mint);font-weight:600}
 .hero p.lede{font-size:20px;max-width:56ch;color:#DCEBE8;margin:0 0 36px}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--mint);color:var(--teal)}
 .btn-primary:hover{box-shadow:0 10px 24px rgba(127,224,204,.35)}
@@ -59,7 +71,7 @@ h1{font-size:clamp(48px,8vw,96px);line-height:1;letter-spacing:-.035em;font-weig
 .strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
 
 /* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-1px;padding:64px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:64px 0 24px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
 .stat strong{display:block;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--green)}
 .stat:nth-child(2) strong{color:var(--red)}
@@ -74,14 +86,23 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.025em;margin
 .intro{max-width:60ch;color:var(--muted);font-size:19px;margin:0 0 48px}
 
 /* Projects */
-.project{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;align-items:center;padding:40px 0}
+
+.project{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center;padding:40px 0}
+.project:nth-of-type(even){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 .project:nth-of-type(even) .shot{order:2}
-.shot{border-radius:22px;padding:18px;background:var(--mint-soft);transition:transform .3s ease}
-.shot img{border-radius:12px;box-shadow:0 18px 40px rgba(15,58,58,.14)}
+.shot{display:block;border-radius:22px;padding:18px;background:var(--mint-soft);transition:transform .3s ease}
+.zoom{display:block;position:relative;border-radius:12px;cursor:zoom-in;text-decoration:none}
+.zoom img{border-radius:12px;box-shadow:0 18px 40px rgba(15,58,58,.14)}
+.zoom::after{content:"⤢ View full size";position:absolute;right:12px;bottom:12px;background:rgba(15,58,58,.88);color:#fff;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .2s}
+.zoom:hover::after,.zoom:focus-visible::after{opacity:1}
 .project:nth-of-type(2) .shot{background:#FFF1C9}
 .project:nth-of-type(3) .shot{background:#FBE1DA}
 .project:nth-of-type(4) .shot{background:#E1ECEA}
-.project:hover .shot{transform:rotate(-.6deg) scale(1.01)}
+.project:nth-of-type(5) .shot{background:#E6F0FB}
+.project:hover .shot{transform:rotate(-.4deg) scale(1.005)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair figure{margin:0}
+.pair figcaption{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
 .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--teal);color:var(--mint);font-weight:800;margin-bottom:16px}
 .project h3{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
 .project p{margin:0 0 18px;color:var(--muted)}
@@ -93,6 +114,7 @@ dd{margin:2px 0 0}
 
 /* Experience */
 .exp-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#experience,#skills{padding:96px 28px}
 .timeline{display:grid;gap:20px}
 .job{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:28px;border-radius:18px;border:1px solid var(--line);background:var(--paper);transition:border-color .2s,box-shadow .2s}
 .job:hover{border-color:var(--mint);box-shadow:0 12px 30px rgba(15,58,58,.08)}
@@ -129,30 +151,70 @@ footer p{color:#DCEBE8;max-width:54ch;font-size:19px}
 .contact span{display:block;margin-top:4px;font-weight:500;word-break:break-word}
 .legal{font-size:15px;color:#9FC0BA;border-top:1px solid rgba(255,255,255,.14);padding-top:24px;margin:0}
 
-/* Reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}.btn:hover,.project:hover .shot{transform:none}}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#081A1A;color:#fff}
+.lightbox::backdrop{background:rgba(8,26,26,.6)}
+.lb-bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;background:linear-gradient(rgba(8,26,26,.9),rgba(8,26,26,0))}
+.lb-cap{margin:0;font-size:15px;color:#DCEBE8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-actions{display:flex;gap:8px;flex-shrink:0}
+.lb-btn{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(15,58,58,.9);color:#fff;font:600 15px/1 inherit;cursor:pointer}
+.lb-btn:hover{border-color:var(--mint);color:var(--mint)}
+.lb-close{font-size:26px;padding:0}
+.lb-scroll{position:absolute;inset:0;overflow:auto;display:flex;padding:72px 20px 20px;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.lb-scroll img{margin:auto;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);border-radius:8px;cursor:zoom-in;background:#fff}
+.lightbox.zoomed .lb-scroll img{max-width:none;max-height:none;cursor:zoom-out}
+html.lb-open{overflow:hidden}
+
+/* Gentle entrance: content is always visible; JS only adds a small lift */
+html.motion .reveal{transform:translateY(12px);transition:transform .6s ease}
+html.motion .reveal.in{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.motion .reveal{transform:none;transition:none}
+  .dot{animation:none}
+  .btn:hover,.project:hover .shot{transform:none}
+}
+@media print{
+  nav,.menu-btn,.lightbox,.zoom::after{display:none!important}
+  .reveal{transform:none!important}
+  .hero,footer{background:#fff;color:var(--ink)}
+}
 
 @media(max-width:900px){
-  nav ul{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:var(--teal);border-top:1px solid rgba(255,255,255,.12);box-shadow:0 16px 30px rgba(0,0,0,.25)}
+  .nav-links.open{display:flex}
+  .nav-links a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:10px;font-size:18px;opacity:1}
+  .nav-links a:hover{background:rgba(127,224,204,.1)}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .project{grid-template-columns:1fr;gap:28px}
+  .project,.project:nth-of-type(even){grid-template-columns:1fr;gap:28px}
   .project:nth-of-type(even) .shot{order:0}
   .job{grid-template-columns:1fr;gap:6px}
   .grid2{grid-template-columns:repeat(2,1fr)}
   .contact{grid-template-columns:1fr}
   .hero::before{width:380px;height:380px;border-width:44px;right:-200px}
   .hero::after{width:140px;height:140px;right:24px;bottom:-70px}
+  #experience,#skills{padding:60px 28px}
+  .zoom::after{opacity:1;font-size:13px;padding:5px 10px}
 }
-@media(max-width:520px){.stats,.grid2{grid-template-columns:1fr}.hero .wrap{padding-top:64px;padding-bottom:96px}}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
+@media(max-width:520px){
+  .wrap{padding:0 20px}
+  #experience,#skills{padding:60px 20px}
+  .stats,.grid2{grid-template-columns:1fr}
+  .hero .wrap{padding-top:64px;padding-bottom:96px}
+  .shot{padding:12px;border-radius:18px}
+  .job{padding:22px}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
+<nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top">Raymond<span>.</span></a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span>Menu</span></button>
+  <ul class="nav-links" id="nav-links"><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -172,46 +234,57 @@ footer p{color:#DCEBE8;max-width:54ch;font-size:19px}
   <span>Available immediately</span><span>40 hours a week</span><span>4 hours PST overlap (6pm to 10pm Lagos time)</span>
 </div></div>
 
-<main class="wrap">
-
+<main>
+<div class="wrap">
 <div class="stats">
-  <div class="stat reveal"><strong>4 yrs</strong><span>in mobile apps and digital advertising</span></div>
+  <div class="stat reveal"><strong>2+ yrs</strong><span>in mobile apps and digital advertising</span></div>
   <div class="stat reveal"><strong>42</strong><span>iOS and Android screens designed in Figma</span></div>
   <div class="stat reveal"><strong>300+</strong><span>ads, banners and social posts for 15 clients</span></div>
   <div class="stat reveal"><strong>3</strong><span>languages in one layout, including right to left</span></div>
 </div>
+</div>
 
-<section id="work">
+<section id="work" class="wrap">
   <p class="kicker">Selected projects</p>
   <h2>Self-directed concept work</h2>
-  <p class="intro">Four projects built around Kitchen Lane, a food delivery concept: a critique, an app flow, an ad campaign and a localized checkout.</p>
+  <p class="intro">Five self-directed projects: four built around Kitchen Lane, a food delivery concept, and a flyer redesign for an invented laundry.</p>
 
   <article class="project reveal">
-    <div class="shot"><img src="images/project-1.png" alt="Ad design before and after correction, with four numbered problems ranked by severity" loading="lazy"></div>
+    <div class="shot"><a class="zoom" href="images/project-1.png" aria-label="View full size: ad design before and after correction"><img src="images/project-1.png" width="1600" height="1000" alt="Ad design before and after correction, with four numbered problems ranked by severity" loading="lazy"></a></div>
     <div><span class="num">01</span><h3>Design evaluation</h3><p>A flawed ad scored against its brief, with ranked issues and a corrected version.</p>
     <dl><dt>Problem</dt><dd>The ad was meant to sell a 20% discount, but the discount was its smallest text.</dd><dt>What I did</dt><dd>Ranked each fault by severity, measured the contrast and rebuilt the layout around the offer.</dd><dt>Result</dt><dd>Text contrast rose from 1.5:1 to 10.6:1, and two competing buttons became one.</dd></dl>
     <div class="tags"><span class="tag">Critique</span><span class="tag">WCAG contrast</span><span class="tag">Ad creative</span></div></div>
   </article>
 
   <article class="project reveal">
-    <div class="shot"><img src="images/project-2.png" alt="Kitchen Lane app: home, restaurant menu, dish options and payment failed screens" loading="lazy"></div>
-    <div><span class="num">02</span><h3>Mobile UI</h3><p>A six-screen food delivery flow, including empty and error states.</p>
-    <dl><dt>Problem</dt><dd>Delivery apps often leave people unsure whether a failed payment placed the order.</dd><dt>What I did</dt><dd>Wrote the error screen to say the order was not placed and the cart is saved, then gave two ways forward.</dd><dt>Result</dt><dd>A linked flow from browsing to order tracking.</dd></dl>
+    <div class="shot"><a class="zoom" href="images/project-2.png" aria-label="View full size: Kitchen Lane app screens"><img src="images/project-2.png" width="1600" height="1000" alt="Kitchen Lane app: home, restaurant menu, dish options and payment failed screens" loading="lazy"></a></div>
+    <div><span class="num">02</span><h3>Mobile UI</h3><p>Four screens from a food delivery app: home, restaurant menu, dish options and payment failed.</p>
+    <dl><dt>Problem</dt><dd>Delivery apps often leave people unsure whether a failed payment placed the order.</dd><dt>What I did</dt><dd>Wrote the error screen to say the order was not placed and the cart is saved, then gave two ways forward.</dd><dt>Result</dt><dd>A flow from browsing to payment, with a clear way to recover when a card is declined.</dd></dl>
     <div class="tags"><span class="tag">Figma</span><span class="tag">Mobile UI</span><span class="tag">Error states</span></div></div>
   </article>
 
   <article class="project reveal">
-    <div class="shot"><img src="images/project-3.png" alt="The 20% off ad in square, story and leaderboard sizes" loading="lazy"></div>
+    <div class="shot"><a class="zoom" href="images/project-3.png" aria-label="View full size: the 20% off ad in three sizes"><img src="images/project-3.png" width="1600" height="1000" alt="The 20% off ad in square, story and leaderboard sizes" loading="lazy"></a></div>
     <div><span class="num">03</span><h3>Ad campaign</h3><p>One offer adapted to square, story and leaderboard formats.</p>
     <dl><dt>Problem</dt><dd>The same message has to work in a tall story and a 90px-high banner.</dd><dt>What I did</dt><dd>Kept the offer, dish and button in every size and rearranged them for each shape.</dd><dt>Result</dt><dd>Three ads that read as one campaign.</dd></dl>
     <div class="tags"><span class="tag">Ad creative</span><span class="tag">Layout</span><span class="tag">Typography</span></div></div>
   </article>
 
   <article class="project reveal">
-    <div class="shot"><img src="images/project-4.png" alt="The checkout screen in English, French and Arabic" loading="lazy"></div>
+    <div class="shot"><a class="zoom" href="images/project-4.png" aria-label="View full size: checkout screen in three languages"><img src="images/project-4.png" width="1600" height="1000" alt="The checkout screen in English, French and Arabic" loading="lazy"></a></div>
     <div><span class="num">04</span><h3>Localization</h3><p>One checkout screen in English, French and Arabic, with a right-to-left layout.</p>
     <dl><dt>Problem</dt><dd>French labels run longer than English, and Arabic reads right to left.</dd><dt>What I did</dt><dd>Let labels wrap without moving the prices, and mirrored the layout and back arrow for Arabic.</dd><dt>Result</dt><dd>One layout that holds in all three languages.</dd></dl>
     <div class="tags"><span class="tag">Localization</span><span class="tag">RTL</span><span class="tag">Design systems</span></div></div>
+  </article>
+
+  <article class="project reveal">
+    <div class="shot pair">
+      <figure><figcaption>Before</figcaption><a class="zoom" href="images/brightfold-before.jpg" aria-label="View full size: Brightfold Laundry flyer, before"><img src="images/brightfold-before.jpg" width="1600" height="2000" alt="Brightfold Laundry concept flyer before the redesign" loading="lazy"></a></figure>
+      <figure><figcaption>After</figcaption><a class="zoom" href="images/brightfold-after.jpg" aria-label="View full size: Brightfold Laundry flyer, after"><img src="images/brightfold-after.jpg" width="1600" height="2000" alt="Brightfold Laundry concept flyer after the redesign" loading="lazy"></a></figure>
+    </div>
+    <div><span class="num">05</span><h3>Flyer redesign</h3><p>A concept redesign for Brightfold Laundry, an invented neighbourhood laundry in Surulere, Lagos.</p>
+    <dl><dt>Problem</dt><dd>The old flyer gave nine blocks of text almost equal weight, and the 24-hour service, its best selling point, sat in a side badge.</dd><dt>What I did</dt><dd>Replaced the slogans with one headline, put prices in a list you can scan, and made one phone number almost three times larger.</dd><dt>Result</dt><dd>One clear flyer built around a single action, sending a WhatsApp message, and sized for WhatsApp and Instagram.</dd></dl>
+    <div class="tags"><span class="tag">Flyer design</span><span class="tag">Layout</span><span class="tag">Before and after</span></div></div>
   </article>
 </section>
 </main>
@@ -220,7 +293,7 @@ footer p{color:#DCEBE8;max-width:54ch;font-size:19px}
   <p class="kicker">Experience</p>
   <h2>Where I've worked</h2>
   <div class="timeline">
-    <div class="job reveal"><div class="when">Mar 2024 to present</div><div><h3>UI Designer, Paylark <span class="org">(fintech app)</span></h3><ul>
+    <div class="job reveal"><div class="when">Mar 2024 to 2025</div><div><h3>UI Designer, Paylark <span class="org">(fintech app)</span></h3><ul>
       <li>Designed 42 iOS and Android screens in Figma for a savings app used by small traders.</li>
       <li>Audited the app against WCAG AA and documented 32 contrast, spacing and tap-target issues, each with a severity and a fix.</li>
       <li>Adapted 12 key screens into French and Arabic, including right-to-left layouts.</li>
@@ -232,7 +305,7 @@ footer p{color:#DCEBE8;max-width:54ch;font-size:19px}
     <div class="job reveal"><div class="when">2025 to 2026</div><div><h3>AI Data Annotator, Outlier <span class="org">(remote, part-time)</span></h3><ul>
       <li>Evaluated AI-generated responses for accuracy, relevance and consistency against guidelines.</li>
       <li>Annotated and classified image, video, text and audio datasets.</li></ul></div></div>
-    <div class="job reveal"><div class="when">2023 to present</div><div><h3>Data Annotator, TELUS <span class="org">(remote, part-time)</span></h3><ul>
+    <div class="job reveal"><div class="when">2023 to 2026</div><div><h3>Data Annotator, TELUS <span class="org">(remote, part-time)</span></h3><ul>
       <li>Reviewed and categorised text and image content to project requirements.</li>
       <li>Ran quality checks for accuracy and consistency across datasets.</li></ul></div></div>
   </div>
@@ -262,12 +335,74 @@ footer p{color:#DCEBE8;max-width:54ch;font-size:19px}
   <p class="legal">© 2026 Raymond Okoche · Kubwa, Abuja, Nigeria</p>
 </div></footer>
 
+<dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+  <div class="lb-bar">
+    <p class="lb-cap" id="lb-cap"></p>
+    <div class="lb-actions">
+      <button class="lb-btn" type="button" id="lb-zoom" aria-pressed="false">Zoom in</button>
+      <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="Close full-size image">×</button>
+    </div>
+  </div>
+  <div class="lb-scroll" id="lb-scroll"><img id="lb-img" alt=""></div>
+</dialog>
+
 <script>
-const els=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  els.forEach(el=>io.observe(el));
-}else els.forEach(el=>el.classList.add('in'));
+(function(){
+  /* Small entrance lift. Content is never hidden; skipped for reduced motion. */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.08});
+    var vh = window.innerHeight;
+    els.forEach(function(el){
+      if (el.getBoundingClientRect().top < vh) el.classList.add('in'); else io.observe(el);
+    });
+    document.documentElement.classList.add('motion');
+  }
+
+  /* Phone menu */
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('nav-links');
+  function setMenu(open){ btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open); }
+  btn.addEventListener('click', function(){ setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true'){ setMenu(false); btn.focus(); }
+  });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 900) setMenu(false); });
+
+  /* Lightbox */
+  var dlg = document.getElementById('lightbox');
+  if (!dlg || typeof dlg.showModal !== 'function') return; /* links still open the image directly */
+  var img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'),
+      zoomBtn = document.getElementById('lb-zoom'), scroller = document.getElementById('lb-scroll'), trigger = null;
+  function setZoom(on){ dlg.classList.toggle('zoomed', on); zoomBtn.setAttribute('aria-pressed', String(on)); zoomBtn.textContent = on ? 'Fit to screen' : 'Zoom in'; }
+  document.querySelectorAll('a.zoom').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      trigger = a;
+      var thumb = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = thumb ? thumb.alt : '';
+      cap.textContent = img.alt;
+      setZoom(false);
+      document.documentElement.classList.add('lb-open');
+      dlg.showModal();
+      scroller.scrollTo(0,0);
+      document.getElementById('lb-close').focus();
+    });
+  });
+  zoomBtn.addEventListener('click', function(){ setZoom(!dlg.classList.contains('zoomed')); });
+  img.addEventListener('click', function(e){ e.stopPropagation(); setZoom(!dlg.classList.contains('zoomed')); });
+  document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target === scroller) dlg.close(); });
+  dlg.addEventListener('close', function(){
+    document.documentElement.classList.remove('lb-open');
+    img.removeAttribute('src');
+    if (trigger) trigger.focus();
+  });
+})();
 </script>
 </body>
 </html>
