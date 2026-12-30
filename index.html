@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raymond Okoro, visual and UI designer</title>
+<meta name="description" content="Portfolio of Raymond Okoro, visual and UI designer.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#17202A;font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:1160px;margin:auto;padding:0 24px}
+header{padding-top:88px;padding-bottom:72px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.03em;margin:0 0 24px;max-width:14ch}
+header p{font-size:21px;max-width:58ch;margin:0 0 28px;color:#3B4754}
+a{color:#1747C9;font-weight:600;text-underline-offset:4px}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px}
+article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px;padding:56px 0;border-top:1px solid #CBD3DC}
+img{width:100%;height:auto;display:block;border-radius:8px}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+article p{margin:0 0 20px}
+dt{font-weight:700}dd{margin:0 0 12px;color:#3B4754}
+footer{padding-top:56px;padding-bottom:88px;border-top:1px solid #CBD3DC}
+section{padding:56px 0;border-top:1px solid #CBD3DC;max-width:none}section h3{font-size:22px;margin:32px 0 8px}section p,section ul{max-width:72ch;margin:0 0 14px}section ul{padding-left:22px}.note{font-size:16px;color:#3B4754}
+@media(max-width:800px){article{grid-template-columns:1fr;gap:24px}header{padding-top:56px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Raymond Okoro</h1>
+<p>Visual and UI designer in Lagos, Nigeria. I design mobile screens and ads, and I write clear feedback on what a layout gets wrong and how to fix it.</p>
+<div class="links"><a href="mailto:raymond@example.com">Email me</a><a href="#cv">CV</a></div>
+</header>
+<main>
+<article>
+  <img src="images/project-1.png" alt="Practice ad before and after correction, with four numbered problems">
+  <div><h2>Ad design critique</h2><p>A practice ad scored against its brief, with four ranked problems and a corrected version.</p>
+  <dl><dt>Problem</dt><dd>The ad was meant to sell a 20% discount, but the discount was its smallest text.</dd><dt>What I did</dt><dd>Ranked each fault by severity, measured the contrast and rebuilt the layout around the offer.</dd><dt>Result</dt><dd>Text contrast rose from 1.5:1 to 10.6:1, and two buttons became one.</dd></dl></div>
+</article>
+<article>
+  <img src="images/project-2.png" alt="Home, menu, dish and payment failed screens">
+  <div><h2>Mobile app screens</h2><p>Kitchen Lane, a food delivery concept: six screens, including an empty cart and a failed payment.</p>
+  <dl><dt>Problem</dt><dd>Delivery apps often leave people unsure whether a failed payment placed the order.</dd><dt>What I did</dt><dd>Wrote the error screen to say the order was not placed and the cart is saved, then gave two ways forward.</dd><dt>Result</dt><dd>A linked flow from browsing to order tracking.</dd></dl></div>
+</article>
+<article>
+  <img src="images/project-3.png" alt="The 20% off ad in square, story and leaderboard sizes">
+  <div><h2>Ad campaign</h2><p>One Kitchen Lane offer, adapted to square, story and banner sizes.</p>
+  <dl><dt>Problem</dt><dd>The same message has to work in a tall story and a 90px-high banner.</dd><dt>What I did</dt><dd>Kept the offer, dish and button in every size and rearranged them for each shape.</dd><dt>Result</dt><dd>Three ads that read as one campaign.</dd></dl></div>
+</article>
+<article>
+  <img src="images/project-4.png" alt="The checkout screen in English, French and Arabic">
+  <div><h2>One screen, three languages</h2><p>The Kitchen Lane checkout in English, French and Arabic.</p>
+  <dl><dt>Problem</dt><dd>French labels run longer than English, and Arabic reads right to left.</dd><dt>What I did</dt><dd>Let labels wrap without moving the prices, and mirrored the layout and back arrow for Arabic.</dd><dt>Result</dt><dd>One layout that holds in all three languages.</dd></dl></div>
+</article>
+<section id="cv">
+<h2>CV</h2>
+<p><a href="cv.pdf">Open the CV as a PDF</a></p>
+<h3>Experience</h3><p><b>UI Designer, Paylark (fintech app)</b> | March 2024 to present<ul><li>Designed 42 iOS and Android screens in Figma for a savings app used by small traders<li>Audited the app against WCAG AA and documented 32 contrast, spacing and tap-target issues, each with a severity and a fix<li>Adapted 12 key screens into French and Arabic, including right-to-left layouts<li>Gave two junior designers written feedback every week, cutting average review rounds from four to two</ul>
+<p><b>Graphic Designer, Brightyard Studio (marketing agency)</b> | January 2023 to February 2024<ul><li>Produced over 300 ads, banners and social posts for 15 clients in food, retail and education<li>Took designs through three to five revision rounds while keeping each client's brand consistent<li>Built Canva and Photoshop templates that cut turnaround from two days to one</ul>
+
+<h3>Skills</h3><ul><li><b>Tools:</b> Figma, Photoshop, Illustrator, Canva<li><b>Design:</b> mobile UI, layout, typography, ad creative, design systems<li><b>Review:</b> usability, accessibility (WCAG AA), localization, written critique<li><b>Languages:</b> English (fluent), Igbo (native), French (basic)</ul>
+
+<h3>Education</h3><p>BA Graphic Design, Lakeside University, 2022
+</section>
+</main>
+<footer><h2>Available for contract work</h2><p>40 hours a week, with PST overlap. <a href="mailto:raymond@example.com">raymond@example.com</a></p><p class="note">Sample portfolio: the person, employers and brands are invented, and the designs were made with Claude.</p></footer>
+</body>
+</html>
